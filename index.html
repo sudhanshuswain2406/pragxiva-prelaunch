@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F8FA">
+<title>Endless Possibilities — Coming Soon</title>
+<style>
+:root {
+  --navy: #101F3B;
+  --orange: #E96A1B;
+  --paper: #FFFFFF;
+  --muted: #788397;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100vh;
+  background: #FFFFFF;
+  color: var(--navy);
+  font-family: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+main {
+  width: min(100% - 40px, 1040px);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 54px 0 82px;
+  text-align: center;
+}
+.mark-wrap {
+  width: min(66vw, 440px);
+  max-width: 440px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 25px;
+  animation: reveal 1.25s cubic-bezier(.2,.7,.2,1) both;
+}
+.mark-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 24px rgba(16,31,59,.045));
+  -webkit-mask-image: radial-gradient(ellipse 69% 69% at 50% 50%, #000 66%, rgba(0,0,0,.88) 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 69% 69% at 50% 50%, #000 66%, rgba(0,0,0,.88) 78%, transparent 100%);
+}
+.statement {
+  color: var(--navy);
+  font-size: clamp(22px, 3.6vw, 38px);
+  font-weight: 400;
+  letter-spacing: .09em;
+  line-height: 1.22;
+  text-transform: uppercase;
+  max-width: 900px;
+  margin: 0 0 52px;
+  animation: rise .9s .15s both;
+}
+.countdown {
+  width: min(100%, 760px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 3vw, 32px);
+  animation: rise .9s .3s both;
+}
+.unit { min-width: 0; }
+.number {
+  display: block;
+  color: var(--navy);
+  font-size: clamp(42px, 8vw, 78px);
+  font-weight: 300;
+  line-height: .98;
+  letter-spacing: -.065em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+.unit.seconds .number { color: var(--orange); }
+.label {
+  display: block;
+  margin-top: 17px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.target {
+  margin-top: 38px;
+  color: #9AA3B1;
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.sound-control {
+  position: fixed;
+  right: 26px;
+  bottom: 24px;
+  z-index: 5;
+  border: 1px solid rgba(16,31,59,.15);
+  background: rgba(247,248,250,.88);
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 11px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 600 11px/1 "Aptos", "Segoe UI", Arial, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.sound-control:hover { background: white; border-color: rgba(16,31,59,.35); transform: translateY(-2px); }
+.sound-control:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+.sound-control svg { width: 15px; height: 15px; }
+.sound-note {
+  position: fixed;
+  right: 29px;
+  bottom: 68px;
+  color: #8A93A1;
+  font-size: 10px;
+  letter-spacing: .04em;
+  opacity: .9;
+}
+@keyframes reveal { from { opacity: 0; transform: scale(.965); } to { opacity: 1; transform: scale(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 560px) {
+  main { width: min(100% - 30px, 440px); padding: 40px 0 100px; }
+  .mark-wrap { width: min(82vw, 350px); margin-bottom: 20px; }
+  .statement { max-width: 360px; margin-bottom: 44px; font-size: clamp(21px, 6vw, 29px); letter-spacing: .045em; line-height: 1.28; }
+  .countdown { gap: 8px; }
+  .number { font-size: clamp(36px, 11vw, 54px); }
+  .label { font-size: 8px; letter-spacing: .16em; margin-top: 13px; }
+  .target { margin-top: 30px; }
+  .sound-control { right: 16px; bottom: 16px; }
+  .sound-note { right: 18px; bottom: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Viewport-fit layout: keep the logo, statement and full timer visible together. */
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+body {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  overflow: hidden;
+}
+main {
+  height: 100%;
+  min-height: 0;
+  padding: clamp(8px, 2.5vh, 26px) 0 clamp(54px, 7vh, 70px);
+  justify-content: center;
+}
+.mark-wrap {
+  width: min(48vw, 42vh, 390px);
+  margin-bottom: clamp(6px, 1.8vh, 18px);
+  flex: 0 1 auto;
+}
+.statement {
+  font-size: clamp(19px, 3vw, 34px);
+  line-height: 1.2;
+  margin-bottom: clamp(12px, 3vh, 30px);
+  flex: 0 0 auto;
+}
+.countdown { flex: 0 0 auto; }
+.label { margin-top: clamp(8px, 1.7vh, 15px); }
+.target { margin-top: clamp(12px, 2.5vh, 24px); }
+
+@media (max-width: 700px) {
+  main {
+    width: calc(100% - 28px);
+    padding: 8px 0 62px;
+  }
+  .mark-wrap {
+    width: min(58vw, 34svh, 290px);
+    margin-bottom: clamp(6px, 1.4vh, 12px);
+  }
+  .statement {
+    max-width: 540px;
+    font-size: clamp(17px, 4.6vw, 27px);
+    letter-spacing: .055em;
+    line-height: 1.18;
+    margin-bottom: clamp(12px, 2.6vh, 22px);
+  }
+  .countdown { gap: clamp(5px, 2vw, 14px); }
+  .number { font-size: clamp(36px, 10vw, 64px); }
+  .label { font-size: 8px; letter-spacing: .13em; margin-top: 8px; }
+  .target { margin-top: clamp(10px, 2vh, 18px); }
+  .sound-control { right: 12px; bottom: 10px; padding: 9px 12px; }
+}
+@media (max-height: 650px) {
+  main { padding-top: 5px; padding-bottom: 52px; }
+  .mark-wrap { width: min(34vw, 36vh, 245px); margin-bottom: 4px; }
+  .statement { font-size: clamp(16px, 2.7vw, 25px); margin-bottom: 10px; }
+  .number { font-size: clamp(33px, 6.4vw, 58px); }
+  .label { margin-top: 6px; }
+  .target { margin-top: 9px; }
+}
+@media (max-width: 700px) and (max-height: 650px) {
+  .mark-wrap { width: min(44vw, 27vh, 175px); }
+  .statement { font-size: clamp(15px, 4vw, 20px); }
+  .number { font-size: clamp(30px, 8.2vw, 44px); }
+  .label { font-size: 7px; }
+}
+
+
+/* Keep the two-line statement visually distinct from the countdown. */
+.statement {
+  margin-bottom: clamp(38px, 6.5vh, 68px) !important;
+}
+@media (max-width: 700px) {
+  .statement {
+    margin-bottom: clamp(32px, 5.5vh, 52px) !important;
+  }
+}
+@media (max-height: 650px) {
+  .statement {
+    margin-bottom: clamp(22px, 3.8vh, 36px) !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<main>
+  <div class="mark-wrap">
+    <img alt="Geometric brand symbol" src="endless-possibilities-assets/brand-symbol.svg">
+  </div>
+
+  <p class="statement">THE SYMBOL OF ENDLESS POSSIBILITIES,<br> CURRENTLY UNDER SKETCH.</p>
+
+  <section class="countdown" aria-label="Countdown to January 1, 2027">
+    <div class="unit"><span class="number" id="days">00</span><span class="label">Days</span></div>
+    <div class="unit"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
+    <div class="unit"><span class="number" id="minutes">00</span><span class="label">Minutes</span></div>
+    <div class="unit seconds"><span class="number" id="seconds">00</span><span class="label">Seconds</span></div>
+  </section>
+  <div class="target">01 · 01 · 2027</div>
+</main>
+<button class="sound-control" id="soundToggle" type="button" aria-pressed="false" aria-label="Mute sound">
+  <svg id="soundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+  </svg>
+  <span id="soundLabel">Sound on</span>
+</button>
+
+<audio id="clockAudio" src="endless-possibilities-assets/cinematic-clock.mp3" loop preload="auto" autoplay></audio>
+<script>
+(() => {
+  const target = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
+  const fields = {
+    days: document.getElementById('days'),
+    hours: document.getElementById('hours'),
+    minutes: document.getElementById('minutes'),
+    seconds: document.getElementById('seconds')
+  };
+  function updateCountdown() {
+    const remaining = Math.max(0, target - Date.now());
+    const totalSeconds = Math.floor(remaining / 1000);
+    fields.days.textContent = String(Math.floor(totalSeconds / 86400)).padStart(2, '0');
+    fields.hours.textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, '0');
+    fields.minutes.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+    fields.seconds.textContent = String(totalSeconds % 60).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 250);
+
+  const audio = document.getElementById('clockAudio');
+  const button = document.getElementById('soundToggle');
+  const label = document.getElementById('soundLabel');
+  const icon = document.getElementById('soundIcon');
+  let soundOn = true;
+  audio.volume = 0.38;
+
+  // Attempt autoplay; if the browser blocks it, start on the first user gesture.
+  const beginAudio = () => {
+    if (!soundOn) return;
+    audio.play().catch(() => {});
+  };
+  beginAudio();
+  document.addEventListener('pointerdown', beginAudio, { once: true });
+  document.addEventListener('keydown', beginAudio, { once: true });
+
+  button.addEventListener('click', async () => {
+    soundOn = !soundOn;
+    button.setAttribute('aria-pressed', String(!soundOn));
+    button.setAttribute('aria-label', soundOn ? 'Mute sound' : 'Unmute sound');
+    label.textContent = soundOn ? 'Sound on' : 'Sound off';
+    icon.innerHTML = soundOn
+      ? '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>'
+      : '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/>';
+    if (soundOn) {
+      beginAudio();
+    } else {
+      audio.pause();
+    }
+  });
+})();
+</script>
+</body>
+</html>
